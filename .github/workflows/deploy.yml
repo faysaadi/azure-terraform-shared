@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: faysaadi/github-workflows/.github/workflows/terraform-deploy.yml@72145a6fc727f3e1222aaa040c32877ba97cc8046662c1c171958a5623ad394c # v1.0.3
+    uses: faysaadi/github-workflows/.github/workflows/terraform-deploy.yml@41635345f18a0eadf12232d82f8a02337767800a029b07aca94d489e101d1845 # v1.0.4
     with:
       environment: prod
     secrets:
