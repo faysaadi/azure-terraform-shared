@@ -1,0 +1,26 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  validate:
+    permissions:
+      contents: read
+    uses: faysaadi/github-workflows/.github/workflows/terraform-validate.yml@72145a6fc727f3e1222aaa040c32877ba97cc8046662c1c171958a5623ad394c # v1.0.3
+
+  plan:
+    uses: faysaadi/github-workflows/.github/workflows/terraform-plan.yml@72145a6fc727f3e1222aaa040c32877ba97cc8046662c1c171958a5623ad394c # v1.0.3
+    with:
+      environment: prod
+      comment: true
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
