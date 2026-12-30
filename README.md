@@ -13,7 +13,7 @@ The resource group, state container and CI identities come from the bootstrap re
 | `pr.yml` | Pull request to `main` | Checks the code and shows the plan |
 | `deploy.yml` | Push to `main` | Plans and applies |
 
-The steps live in [github-workflows](https://github.com/faysaadi/github-workflows).
+The steps live in [github-workflows](https://github.com/tech4life-labs/github-workflows).
 The GitHub environments and secrets are described in the `azure-terraform-bootstrap` README.
 
 To run Terraform locally, for example to look at a plan:
